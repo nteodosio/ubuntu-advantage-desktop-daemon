@@ -21,7 +21,7 @@ static void daemon_ready_cb(GDBusConnection *connection) {
                          "/com/canonical/UbuntuAdvantage/Manager",
                          "com.canonical.UbuntuAdvantage.Manager", "Attach",
                          g_variant_new("(s)", "0000"), G_VARIANT_TYPE("()"),
-                         G_DBUS_CALL_FLAGS_NONE, -1, NULL,
+                         G_DBUS_CALL_FLAGS_NONE, 5000, NULL,
                          attach_invalid_token_cb, NULL);
 }
 

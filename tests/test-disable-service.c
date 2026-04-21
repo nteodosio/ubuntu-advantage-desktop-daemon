@@ -22,7 +22,7 @@ static void daemon_ready_cb(GDBusConnection *connection) {
                          "/com/canonical/UbuntuAdvantage/Services/esm_2dapps",
                          "com.canonical.UbuntuAdvantage.Service", "Disable",
                          g_variant_new("()"), G_VARIANT_TYPE("()"),
-                         G_DBUS_CALL_FLAGS_NONE, -1, NULL, disable_cb, NULL);
+                         G_DBUS_CALL_FLAGS_NONE, 5000, NULL, disable_cb, NULL);
 }
 
 static void service_status_changed_cb(const gchar *service,

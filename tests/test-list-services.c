@@ -101,7 +101,7 @@ static void daemon_ready_cb(GDBusConnection *connection) {
       connection, "com.canonical.UbuntuAdvantage", "/",
       "org.freedesktop.DBus.ObjectManager", "GetManagedObjects",
       g_variant_new("()"), G_VARIANT_TYPE("(a{oa{sa{sv}}})"),
-      G_DBUS_CALL_FLAGS_NONE, -1, NULL, get_managed_objects_cb, NULL);
+      G_DBUS_CALL_FLAGS_NONE, 5000, NULL, get_managed_objects_cb, NULL);
 }
 
 int main(int argc, char **argv) {

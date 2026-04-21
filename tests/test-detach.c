@@ -31,7 +31,7 @@ static void daemon_ready_cb(GDBusConnection *connection) {
                          "/com/canonical/UbuntuAdvantage/Manager",
                          "com.canonical.UbuntuAdvantage.Manager", "Detach",
                          g_variant_new("()"), G_VARIANT_TYPE("()"),
-                         G_DBUS_CALL_FLAGS_NONE, -1, NULL, detach_cb, NULL);
+                         G_DBUS_CALL_FLAGS_NONE, 5000, NULL, detach_cb, NULL);
 }
 
 int main(int argc, char **argv) {

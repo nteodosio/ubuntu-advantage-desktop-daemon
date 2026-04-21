@@ -42,7 +42,7 @@ static void get_attached_cb(GObject *object, GAsyncResult *result,
                          "/com/canonical/UbuntuAdvantage/Manager",
                          "com.canonical.UbuntuAdvantage.Manager", "Attach",
                          g_variant_new("(s)", "1234"), G_VARIANT_TYPE("()"),
-                         G_DBUS_CALL_FLAGS_NONE, -1, NULL, attach_cb, &error);
+                         G_DBUS_CALL_FLAGS_NONE, 5000, NULL, attach_cb, &error);
   g_assert_no_error(error);
 }
 
@@ -54,7 +54,7 @@ static void daemon_ready_cb(GDBusConnection *connection) {
                          g_variant_new("(ss)",
                                        "com.canonical.UbuntuAdvantage.Manager",
                                        "Attached"),
-                         G_VARIANT_TYPE("(v)"), G_DBUS_CALL_FLAGS_NONE, -1,
+                         G_VARIANT_TYPE("(v)"), G_DBUS_CALL_FLAGS_NONE, 5000,
                          NULL, get_attached_cb, &error);
   g_assert_no_error(error);
 }
